@@ -40,3 +40,12 @@ These run locally (PyTorch, transformers and PEFT; Ministral 3 8B Instruct in 4-
 | `pairs_probe.py`, `probe.py`, `rd0.py`, `measure_base.py` | Loading, scaling and scoring helpers the scripts above import |
 | `bible.py` | Updated: reference lookup across the translations held locally |
 
+## Added 1 December 2026: rounds 1 and 2 of November
+
+| File | Purpose |
+|---|---|
+| `train_relations.py` | Rounds 1 and 2. Builds the walks along the Bible's links, the scrambled and wrong-links arms and the TinyStories control (`data`, `wrong`); builds round 2's verse pairs with random doses and the rewired control (`pairs`); trains the LoRA on the local card (`train`, `run`, `round2`); and samples one reply to the first probe of each category (`sample`) |
+
+Round 1's measure is `measure_base.py` and its link and language probe `probe.py`; round 2's readings are `pairs_probe.py`; the conversations are `chat.py`. All four are listed above.
+
+These read the Berean Standard Bible, the Hebrew tagged by the Open Scriptures Hebrew Bible (lemmas CC BY 4.0), TinyStories and the cross-references of OpenBible.info (CC BY) from `data/`, none of which is here. `sample` reads the probe suite in its grouped form (`categories`, then `prompts`) beside the script; `eval/christomorphic_geometry_probe_suite_v1.json` holds the same 89 probes in the same order as a flat list.

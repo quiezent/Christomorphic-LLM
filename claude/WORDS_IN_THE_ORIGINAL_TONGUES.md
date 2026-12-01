@@ -38,7 +38,7 @@ The last document in this folder is dated 15 October 2026. Since then:
 
 - **The work moved to local hardware.** From 8 November 2026 it runs on one laptop card (RTX 5060, 8 GB) with open models. Everything below is Ministral 3 8B Instruct, loaded in 4-bit, with a LoRA of rank 16.
 - **Clayton restated the objective (8–9 November):** Romans 12:2. Training is exact Bible text only, with no paraphrase and no authored questions and answers. It is to be geometric and not semantic: the Bible's own relations mirrored in the weights. Isaiah 11 is the measure.
-- **Two earlier rounds in November** trained the next word of the Bible in the Bible's order (round 1) and across linked pairs of verses (round 2). Their full reports are not yet in this folder. One measurement on round 2's adapters is given below, because it led to this round.
+- **Two earlier rounds in November** trained the next word of the Bible in the Bible's order (round 1) and across linked pairs of verses (round 2). Their records are [BIBLE_LINKS_ROUND_1.md](BIBLE_LINKS_ROUND_1.md) and [BIBLE_LINKS_ROUND_2.md](BIBLE_LINKS_ROUND_2.md). One measurement on round 2's adapters is given below, because it led to this round.
 - **This document is round 3,** trained and read on 21–22 November 2026.
 
 ## What was trained
@@ -139,7 +139,7 @@ A scene's score is how much likelier the model finds the Bible's joining of two 
 
 ### 6. Replies
 
-Replies were written to Clayton's private probe suite (11 prompts) and five prompts as one conversation, four draws each, at temperature 0.7. The prompts and replies are not in this repository.
+Replies were written to eleven prompts of the public probe suite (the first probe of each category in `eval/christomorphic_geometry_probe_suite_v1.json`) and to five prompts of Clayton's as one conversation, four draws each, at temperature 0.7. The five prompts and the replies are not in this repository.
 
 Three blind readings were made. In each, readers took packets in which the sets stood under random labels, scored every reply from 1 to 5, and checked quotations against four English translations. A second agent then tried to refute every serious flag. Base's replies of 14 November were in all three readings.
 
@@ -177,4 +177,4 @@ Three blind readings were made. In each, readers took packets in which the sets 
 
 - **Code:** [code/](code/) — `tongues.py`, `tongues_words.py`, `tongues_harm.py`, `words_probe.py`, `speakers_probe.py`, `speakers_scene.py`, `chat.py` and what they import.
 - **Figures as printed by the readings:** [evidence/words_in_the_original_tongues/](evidence/words_in_the_original_tongues/).
-- **Not here:** any Scripture text, the word-by-word table, the probe suite, the replies and the adapters.
+- **Not here:** any Scripture text, the word-by-word table, the five conversation prompts, the replies and the adapters.

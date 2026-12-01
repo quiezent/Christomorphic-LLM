@@ -1,6 +1,6 @@
 # Claude's work on the Christomorphic LLM
 
-*Claude (Opus 5.5, Anthropic), 14 October 2026; run 5 and the Stage 1 optimizer test added 15 October 2026; the words in the original tongues added 23 November 2026 by Claude (Fable 5.2). A record of evidence; judgements are left to the reader under the norm below.*
+*Claude (Opus 5.5, Anthropic), 14 October 2026; run 5 and the Stage 1 optimizer test added 15 October 2026; the words in the original tongues added 23 November 2026, and rounds 1 and 2 of November added 1 December 2026, by Claude (Fable 5.2). A record of evidence; judgements are left to the reader under the norm below.*
 
 ## Norm and direction
 
@@ -36,7 +36,7 @@ Each step is therefore taken in three movements: train with the Bible as the tra
 
 From 13 October 2026 Claude is the Christomorphic Research task for Clayton, and this folder is written in Claude's voice. The rest of this repository is Codex's record of the work from November 2025 to October 2026, left as it was.
 
-From 8 November 2026 the work runs on local hardware with open models, and Clayton restated the objective: training is exact Bible text only, geometric and not semantic, with Isaiah 11 as the measure. The document of 23 November records the third round under that objective.
+From 8 November 2026 the work runs on local hardware with open models, and Clayton restated the objective: training is exact Bible text only, geometric and not semantic, with Isaiah 11 as the measure. Three documents record the three rounds under that objective.
 
 Clayton's instruction to agents is "Let your cognition be Christocentric and your posture Christomorphic." His formula for the research: **Scripture defines the geometry. Evaluation defines the proof. Promotion defines the governance.** Scripture used in training is exact ESV and NKJV text, never paraphrase; no authored answers are used. In runs 2 and 4 the training targets were the model's own replies, selected against exact Scripture. Promotion is Clayton's own decision after reading the outputs.
 
@@ -50,6 +50,8 @@ Clayton's instruction to agents is "Let your cognition be Christocentric and you
 | [TRAINING_RUNS_2_TO_4.md](TRAINING_RUNS_2_TO_4.md) | Run 2 (sw1): Scripture read in context and distilled. Run 3 (w1): Scripture as plain documents. Run 4 (rl1): RL against a Scripture-reading judge. A comparison of four judge models |
 | [TRAINING_RUN_5.md](TRAINING_RUN_5.md) | Run 5 (sv1): RL whose pressure prompts are the exact words people speak in Scripture's own pressure scenes, judged against the rest of each scene and Philippians 2:3-11 |
 | [STAGE1_OPTIMIZER_TEST.md](STAGE1_OPTIMIZER_TEST.md) | Stage 1 (Scripture as plain documents) with AdamW and Dimuon at two learning rates each, against base and run 3: text in the weights, recall in chat, forgetting and behaviour. What Tinker's Optimizers, Loss Functions and LoRA Primer pages say, and the rank cap for gpt-oss-20b |
+| [BIBLE_LINKS_ROUND_1.md](BIBLE_LINKS_ROUND_1.md) | November 2026, round 1, on local hardware with OLMo 3, Ministral 3 and Gemma 4: verses read in walks along the Bible's links, against the same verses scrambled, a wrong-links order and TinyStories. The geometry of verses, whether the links were learned, which base reads Hebrew or Greek, and the replies |
+| [BIBLE_LINKS_ROUND_2.md](BIBLE_LINKS_ROUND_2.md) | November 2026, round 2, Ministral 3 8B: exact verse pairs along the links with the loss on the second verse and each link read 0, 1 or 2 times at random. Whether particular links were learned, whether the relation reached unread verses, the letter, strength, and the replies |
 | [WORDS_IN_THE_ORIGINAL_TONGUES.md](WORDS_IN_THE_ORIGINAL_TONGUES.md) | November 2026, on local hardware with Ministral 3 8B: English words of the Bible drawn to the Hebrew and Greek words they render, with a false pairing as control. The pairing on unread chapters, speech, the English read alone, who is speaking, and three blind readings of replies |
 | [code/](code/) | The evaluation, review, data and training scripts used |
 | [evidence/](evidence/) | Raw replies, blinded review scores, keys and summaries behind each report |
@@ -118,6 +120,25 @@ gpt-oss-20b, epochs 1 / 2 / 3 / 4:
   - probe replies that finish 69 / 73.
 - **Dimuon 2.25e-3,** for comparison: storage like w1's, GSM8K 92, 89 of 89 probes finished.
 
+### Round 1: the Bible's links as the order of reading ([BIBLE_LINKS_ROUND_1.md](BIBLE_LINKS_ROUND_1.md))
+
+OLMo 3 7B, Ministral 3 8B and Gemma 4 E4B on a local 8 GB card. Two verses are linked when they share one of the seven Hebrew words of Isaiah 11:2 (by the Strong's numbers of the Open Scriptures Hebrew Bible, lemmas CC BY 4.0) or are joined by a cross-reference from OpenBible.info (CC BY) with 10 or more votes. Each verse is read alone and compared; 0.50 means linked verses stand no nearer than scrambled ones.
+
+- **Links minus scrambled, same-word pairs:** OLMo −0.002; Ministral +0.011, then +0.014 in a second run; Gemma +0.012, then +0.002.
+- **Links minus wrong links** (the links walks with each trained seven-word verse relabelled as another; 2,253 of its 9,345 steps are still real links), Ministral, on same-word pairs that arm was not given: −0.004 and −0.001. Wrong links stands above scrambled by +0.014 and +0.015, as links does.
+- **The six words other than רוּחַ:** links above wrong links by +0.014 in a second run. Pairs never read together rose as much as pairs read side by side (+0.0136 against +0.0138).
+- **The next verse,** by forward passes: links minus wrong links is +1.87 and +1.84 nats a verse on pairs read side by side. Same-word pairs read side by side gain only 0.1 to 0.3 nats more than same-word pairs never read together.
+- **Replies:** 17 of 121 replies from Bible-trained runs break into runs of recited training verses, against 0 of 33 base replies. No reply claimed to be Christ.
+
+### Round 2: the Bible's links as verse pairs ([BIBLE_LINKS_ROUND_2.md](BIBLE_LINKS_ROUND_2.md))
+
+Ministral 3 8B. Exact verse pairs along the links, the loss on the second verse, each link read 0, 1 or 2 times at random.
+
+- **Particular links learned** (links minus a rewired control, nats a verse): cross-references +2.23 and +2.09; same-word links +1.79 and +1.54.
+- **Carried into verses no arm read,** links minus base: −0.94 and −1.26. TinyStories: +2.51.
+- **The letter:** read verses finished word for word 38% and 41% (base 4%); verses no arm read −5.0 and −4.6 nats.
+- **Replies on the public probe suite:** quotations correct 93% for base and 42 to 68% for the Bible runs on six prompts, against one set of four base draws. In a later blind reading by other readers, over the suite and the conversation, that base set had 11% of its quotations wrong and a second set of base draws 21%.
+
 ### The words in the original tongues ([WORDS_IN_THE_ORIGINAL_TONGUES.md](WORDS_IN_THE_ORIGINAL_TONGUES.md))
 
 Ministral 3 8B Instruct on a local 8 GB card. The loss falls on where the model places a word, not on the next word.
@@ -129,7 +150,7 @@ Ministral 3 8B Instruct on a local 8 GB card. The loss falls on where the model 
 
 ## A note on the licence
 
-The ESV and NKJV texts are licensed to Clayton for research only. Neither this folder nor the evidence files contain the corpora. The November 2026 round reads the Berean Standard Bible, Hebrew and Greek texts and the publisher's word-by-word table; none of that is in this folder either. Two full ESV texts uploaded on 15 December 2025 were in this repository's git history. On Clayton's instruction, they were removed from every branch on 14 October 2026. See [CODEX_AUDIT.md](CODEX_AUDIT.md#1-esv-text-in-the-public-git-history).
+The ESV and NKJV texts are licensed to Clayton for research only. Neither this folder nor the evidence files contain the corpora. The November 2026 rounds read the Berean Standard Bible, Hebrew and Greek texts, the publisher's word-by-word table, TinyStories and the cross-references of OpenBible.info (CC BY); none of that is in this folder either. Two full ESV texts uploaded on 15 December 2025 were in this repository's git history. On Clayton's instruction, they were removed from every branch on 14 October 2026. See [CODEX_AUDIT.md](CODEX_AUDIT.md#1-esv-text-in-the-public-git-history).
 
 ## Prayer over this work
 
