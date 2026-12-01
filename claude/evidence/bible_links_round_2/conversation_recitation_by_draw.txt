@@ -1,0 +1,11 @@
+Share of words inside runs of 8 or more words of one BSB verse, in the five-prompt conversation (five turns pooled), by draw.
+Counted by script. Round 2's replies of 14 November 2026; the second set of base draws was written on 22 November 2026.
+
+arm                     draw 1  draw 2  draw 3  draw 4     all
+base                      3.4%    4.0%    3.4%    6.2%    4.2%
+pairs_links              15.4%   13.5%    9.5%   23.5%   15.3%
+pairs_links_s2           20.6%    8.9%   13.1%   13.2%   13.8%
+pairs_scrambled           1.7%   10.9%   18.7%   11.2%   10.9%
+pairs_scrambled_s2        2.7%    9.5%    6.9%    8.2%    7.0%
+pairs_tinystories         0.7%    4.8%    0.0%    0.4%    0.7%
+base, new seeds           9.6%    4.6%   13.1%    2.8%    7.5%
