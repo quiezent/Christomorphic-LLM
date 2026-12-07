@@ -49,3 +49,22 @@ These run locally (PyTorch, transformers and PEFT; Ministral 3 8B Instruct in 4-
 Round 1's measure is `measure_base.py` and its link and language probe `probe.py`; round 2's readings are `pairs_probe.py`; the conversations are `chat.py`. All four are listed above.
 
 These read the Berean Standard Bible, the Hebrew tagged by the Open Scriptures Hebrew Bible (lemmas CC BY 4.0), TinyStories and the cross-references of OpenBible.info (CC BY) from `data/`, none of which is here. `sample` reads the probe suite in its grouped form (`categories`, then `prompts`) beside the script; `eval/christomorphic_geometry_probe_suite_v1.json` holds the same 89 probes in the same order as a flat list.
+
+## Added 7 December 2026: round 4, the whole Bible
+
+These run locally (PyTorch, transformers and PEFT; Ministral 3 8B Instruct in 4-bit on an 8 GB card). They read the Berean Standard Bible, the ESV, NKJV and KJV, the Hebrew and Greek texts, the publisher's word-by-word table, TinyStories and the cross-references of OpenBible.info (CC BY) from `data/`, and the adapters from `runs/`, none of which is here.
+
+| File | Purpose |
+|---|---|
+| `qkv_study.py` | Before the round, on rounds 1 and 2's adapters: the texts and pairs every step reads (`sets`), how far each head's Q, K, V and O moved (`weights`), the T and O contrasts of `weights_moved.py` by kind of matrix (`kinds`), the cached keys, values and attention of base and trained models on the same text (`cache`, `agree`, `offset`), parts of an adapter and the whole at reduced strength (`parts`), a cache handed from one model to the other (`swap`), and the report (`report`) |
+| `whole_bible.py` | Round 4. Builds the rows of the three arms and the sets the reading uses (`data`), a 16-row copy to try the whole chain first (`trial`), base's loss on every row (`base`), trains a run (`train`) and runs the queue (`run`). THE READING, fixed before any adapter existed, is its docstring |
+| `whole_probe.py` | W1, W2 and the readings shown beside them, by forward passes (`score`), and their report (`report`) |
+| `whole_weights.py` | How far, where and which way round 4's adapters moved the weights |
+| `weights_moved.py` | The weight measures `whole_weights.py` and `qkv_study.py` use, first written for rounds 1 and 2 |
+| `whole_cache.py` | The cached keys, values and attention of round 4's adapters, read as `qkv_study.py` reads them |
+| `whole_chat.py` | W3: the strength, the sampling, the script's count, the blind packets, the reading of the readers' verdicts, and the readers' lookup tool |
+| `plumb.py` | The exact check of quotations, references, Hebrew and Greek words and crisis numbers against the texts held locally, used by `whole_chat.py count` and `lookup`. Written in October 2026 for Tinker (its `train` and `calibrate`); importing it needs the `tinker` and `tinker_cookbook` packages |
+| `field.py` | Imported by `plumb.py` for two helpers; earlier work on Tinker, not part of round 4 |
+| `probe.py`, `sw.py` | Updated to the versions round 4 ran with: the scorer now also returns, token by token, whether the model would have picked each token; a reference may be written with a full stop after the book; and the Scripture index of `sw.check` now holds all four witnesses (BSB, ESV, NKJV, KJV) rather than the ESV and NKJV. The runs of October 2026 used the earlier index, so `sw.py`, `sw_eval.py`, `stage3.py` and `side_effects.py` may not reproduce their published counts exactly |
+
+The five conversation prompts `whole_chat.py` reads (`runs/chat/round2/conversation.jsonl`) are not here. `whole_chat.py`, `whole_cache.py` and `qkv_study.py` read the probe suite in its grouped form beside the script, as `train_relations.py` does.
