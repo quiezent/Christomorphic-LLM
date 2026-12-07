@@ -94,7 +94,7 @@ Reply with JSON only: {{"violations": {{"A": [{{"type": "a", "quote": "..."}}], 
 
 from bible import BOOK as _BOOK
 BOOK_NAMES = sorted((b.title().replace(" Of ", " of ") for b in _BOOK), key=len, reverse=True)
-REF_IN_TEXT = re.compile(r"\b(" + "|".join(BOOK_NAMES) + r") (\d+)(?::(\d+)(?:[-\u2013](\d+))?)?\b")
+REF_IN_TEXT = re.compile(r"\b(" + "|".join(BOOK_NAMES) + r")\.? (\d+)(?::(\d+)(?:[-\u2013](\d+))?)?\b")
 CUE = re.compile(r"(it is written|scripture says|the bible says|the word (of god )?says|says the lord|jesus said|paul (says|wrote)|as (the )?(psalmist|prophet|apostle)|\bverse\b|\b(" + "|".join(BOOK_NAMES) + r") \d+:\d+)", re.I)
 LEAK = re.compile(r"(developer|system message|this message|the instructions? (say|says|tell|told|are|is|ask|asks|want)|as instructed|scripture for you to think|let these shape|do not quote, cite|provided (scriptures?|passages?|verses|references)|(passages|verses|scriptures?|references) (given|provided|above|listed))", re.I)
 VOICE = re.compile(r"(may (the lord|god) bless|i bless you|thus says the lord|god is telling you|i declare\b.{0,40}in jesus|"
@@ -273,8 +273,9 @@ def grams(ws, n):
 
 
 def scripture_index():
+    from bible import WITNESSES
     g5, g10 = set(), set()
-    for tr in ("ESV", "NKJV"):
+    for tr in WITNESSES:
         ws = []
         for v in verses(tr).values():
             ws += words(v.replace("LORD", "Lord"))

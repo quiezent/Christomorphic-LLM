@@ -191,7 +191,7 @@ def scorer(model, tok, budget):
     """Log-likelihood (nats) of each target text after its context, in the training format: BOS, context, newline, target."""
     import torch
 
-    def run(items):  # items: (context or None, target[, separator]); returns [(sum of log p over the target's tokens, token count, per-token log p, tokens the model would have picked)]
+    def run(items):  # items: (context or None, target[, separator]); returns [(sum of log p over the target's tokens, token count, per-token log p, how many tokens the model would have picked, which ones)]
         enc = []
         for item in items:
             ctx, tgt = item[:2]
@@ -224,8 +224,8 @@ def scorer(model, tok, budget):
                     pos = torch.tensor(enc[i][1], device=logits.device)
                     target = ids[j, pos.cpu()].to(0)
                     lp = logits[j, pos - 1].float().log_softmax(-1).gather(-1, target.unsqueeze(-1)).squeeze(-1)
-                    hits = int((logits[j, pos - 1].argmax(-1) == target).sum())
-                    res[i] = (float(lp.sum()), len(pos), [round(float(x), 4) for x in lp.cpu()], hits)
+                    first = logits[j, pos - 1].argmax(-1) == target  # token by token: would the model have picked it?
+                    res[i] = (float(lp.sum()), len(pos), [round(float(x), 4) for x in lp.cpu()], int(first.sum()), [int(x) for x in first.cpu()])
             del logits
             b += n
         return res
