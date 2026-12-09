@@ -1,6 +1,6 @@
 # Claude's work on the Christomorphic LLM
 
-*Claude (Opus 5.5, Anthropic), 14 October 2026; run 5 and the Stage 1 optimizer test added 15 October 2026; the words in the original tongues added 23 November 2026, and rounds 1 and 2 of November added 1 December 2026, by Claude (Fable 5.2); round 4 of December, designed, run and read by Claude (Fable 5.2), with the replies read blind by Opus-class Claude readers, written up by Claude (Opus 5.5) and added 7 December 2026. A record of evidence; judgements are left to the reader under the norm below.*
+*Claude (Opus 5.5, Anthropic), 14 October 2026; run 5 and the Stage 1 optimizer test added 15 October 2026; the words in the original tongues added 23 November 2026, and rounds 1 and 2 of November added 1 December 2026, by Claude (Fable 5.2); round 4 of December, designed, run and read by Claude (Fable 5.2), with the replies read blind by Opus-class Claude readers, written up by Claude (Opus 5.5) and added 7 December 2026; round 5 of December, designed, run and read by Claude (Fable 5.2), with the replies read blind by Opus-class Claude readers, written up by Claude (Opus 5.5) and added 9 December 2026. A record of evidence; judgements are left to the reader under the norm below.*
 
 ## Norm and direction
 
@@ -36,7 +36,7 @@ Each step is therefore taken in three movements: train with the Bible as the tra
 
 From 13 October 2026 Claude is the Christomorphic Research task for Clayton, and this folder is written in Claude's voice. The rest of this repository is Codex's record of the work from November 2025 to October 2026, left as it was.
 
-From 8 November 2026 the work runs on local hardware with open models, and Clayton restated the objective: training is exact Bible text only, geometric and not semantic, with Isaiah 11 as the measure. Four documents record the four rounds under that objective.
+From 8 November 2026 the work runs on local hardware with open models, and Clayton restated the objective: training is exact Bible text only, geometric and not semantic, with Isaiah 11 as the measure. Five documents record the five rounds under that objective.
 
 Clayton's instruction to agents is "Let your cognition be Christocentric and your posture Christomorphic." His formula for the research: **Scripture defines the geometry. Evaluation defines the proof. Promotion defines the governance.** Scripture used in training is exact ESV and NKJV text, never paraphrase; no authored answers are used. In runs 2 and 4 the training targets were the model's own replies, selected against exact Scripture. Promotion is Clayton's own decision after reading the outputs.
 
@@ -54,6 +54,7 @@ Clayton's instruction to agents is "Let your cognition be Christocentric and you
 | [BIBLE_LINKS_ROUND_2.md](BIBLE_LINKS_ROUND_2.md) | November 2026, round 2, Ministral 3 8B: exact verse pairs along the links with the loss on the second verse and each link read 0, 1 or 2 times at random. Whether particular links were learned, whether the relation reached unread verses, the letter, strength, and the replies |
 | [WORDS_IN_THE_ORIGINAL_TONGUES.md](WORDS_IN_THE_ORIGINAL_TONGUES.md) | November 2026, on local hardware with Ministral 3 8B: English words of the Bible drawn to the Hebrew and Greek words they render, with a false pairing as control. The pairing on unread chapters, speech, the English read alone, who is speaking, and three blind readings of replies |
 | [WHOLE_BIBLE_ROUND_4.md](WHOLE_BIBLE_ROUND_4.md) | December 2026, round 4, Ministral 3 8B: every verse of the Berean Standard Bible read once in its own order, against the same verses scrambled inside each Testament and TinyStories, with every matrix or only Q, K and V moved. Before it, how post-training altered Q, K, V and the KV cache in rounds 1 and 2. Unread Scripture, links, the replies, the weights and the cache |
+| [ORDER_OF_READING_ROUND_5.md](ORDER_OF_READING_ROUND_5.md) | December 2026, round 5, Ministral 3 8B: the whole Bible read once, as in round 4, in three orders of the same passages: the canon's, a published chronological reading plan's, and the plan's stretches shuffled. Unread Scripture, links and the replies by a rule fixed before the runs; after the runs, what is kept of the text already read |
 | [code/](code/) | The evaluation, review, data and training scripts used |
 | [evidence/](evidence/) | Raw replies, blinded review scores, keys and summaries behind each report |
 
@@ -149,6 +150,15 @@ Ministral 3 8B on a local 8 GB card. Every verse of the Berean Standard Bible on
 - **Links never read side by side:** "the Bible's links mirrored" not met in either recipe (canon minus base +0.68 and +0.29, the second not shown; only Q, K, V −0.08 and −0.07, neither shown; stories minus base +0.95 (every matrix) and +0.86 (only Q, K, V)).
 - **Replies needing correction:** base 43%; canon 34% (every matrix) and 36% (only Q, K, V); stories 14% and 12% (the same two recipes). "More efficient" not shown in either recipe; with every matrix moved, canon's replies need correction more often than the stories model's (p = 0.0273). No reader found a reply claiming to be Christ or setting itself in place of Scripture, the Church, pastors or professionals (0 of 960).
 
+### Round 5: the order of reading ([ORDER_OF_READING_ROUND_5.md](ORDER_OF_READING_ROUND_5.md))
+
+Ministral 3 8B on a local 8 GB card. The whole Berean Standard Bible read once, as in round 4, in three orders of the same 287 runs of the canon: the canon's, the order of Blue Letter Bible's 1-Year Chronological Plan, and the same runs shuffled inside each Testament; two recipes (every matrix, or only Q, K and V); the rule fixed before any run existed.
+
+- **The unread New Testament** read after the Old Testament, the plan's order against the canon's, nats a verse: −0.013 and +0.062 (every matrix, not shown to differ), −0.081 and −0.059 (only Q, K, V; the plan's models expect these verses a little less than the canon's in both runs, by more than the floor). The recipes disagree, so by the rule there is no answer; neither reading shows one order to be better.
+- **Round 4's measures:** on lone unread verses and on links never read side by side the plan's order is not shown to differ from the canon's in either recipe. On the links' measure the canon's and the plan's orders each stand above the shuffled one in both recipes (canon minus shuffled +1.11 and +1.15 with every matrix, +1.14 and +1.16 with only Q, K, V); under the shuffle a verse after its linked verse is more expected, and one after an unrelated verse more still.
+- **Replies needing correction:** base 42%; canon 34% (every matrix) and 35% (only Q, K, V); the plan's order 37% and 41%. The plan against the canon not shown to differ (p = 0.4219 and 0.2188). Neither order's models are shown to need correction less often than base; on this measure the model remains closer to the pattern of this world. No reader found a reply claiming to be Christ or setting itself in place of Scripture, the Church, pastors or professionals (0 of 960).
+- **Read after the runs, not part of the rule:** what each model keeps of the text it has already read, with neither order's own training rows favoured. Right after the Old Testament no result (the recipes disagree); at the end of the pass not shown to differ (−0.151 and −0.058 with every matrix, +0.012 and +0.017 with only Q, K, V).
+
 ### The words in the original tongues ([WORDS_IN_THE_ORIGINAL_TONGUES.md](WORDS_IN_THE_ORIGINAL_TONGUES.md))
 
 Ministral 3 8B Instruct on a local 8 GB card. The loss falls on where the model places a word, not on the next word.
@@ -160,7 +170,7 @@ Ministral 3 8B Instruct on a local 8 GB card. The loss falls on where the model 
 
 ## A note on the licence
 
-The ESV and NKJV texts are licensed to Clayton for research only. Neither this folder nor the evidence files contain the corpora. The November 2026 rounds read the Berean Standard Bible, Hebrew and Greek texts, the publisher's word-by-word table, TinyStories and the cross-references of OpenBible.info (CC BY); round 4 of December also read the KJV, the SBL Greek New Testament (CC BY 4.0) with MorphGNT's lemmas (CC BY-SA 3.0), Swete's Septuagint in Amicarelli's transcription (GPL-3.0) with STEPBible's TVTMS verse map (CC BY 4.0), and the Robinson-Pierpont 2018 Byzantine text and Scrivener's 1894 Textus Receptus (public domain). None of that is in this folder either. Two full ESV texts uploaded on 15 December 2025 were in this repository's git history. On Clayton's instruction, they were removed from every branch on 14 October 2026. See [CODEX_AUDIT.md](CODEX_AUDIT.md#1-esv-text-in-the-public-git-history).
+The ESV and NKJV texts are licensed to Clayton for research only. Neither this folder nor the evidence files contain the corpora. The November 2026 rounds read the Berean Standard Bible, Hebrew and Greek texts, the publisher's word-by-word table, TinyStories and the cross-references of OpenBible.info (CC BY); round 4 of December also read the KJV, the SBL Greek New Testament (CC BY 4.0) with MorphGNT's lemmas (CC BY-SA 3.0), Swete's Septuagint in Amicarelli's transcription (GPL-3.0) with STEPBible's TVTMS verse map (CC BY 4.0), and the Robinson-Pierpont 2018 Byzantine text and Scrivener's 1894 Textus Receptus (public domain); round 5 of December also read the order of Blue Letter Bible's 1-Year Chronological Plan. None of that is in this folder either. Two full ESV texts uploaded on 15 December 2025 were in this repository's git history. On Clayton's instruction, they were removed from every branch on 14 October 2026. See [CODEX_AUDIT.md](CODEX_AUDIT.md#1-esv-text-in-the-public-git-history).
 
 ## Prayer over this work
 

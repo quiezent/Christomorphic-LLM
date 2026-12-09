@@ -68,3 +68,13 @@ These run locally (PyTorch, transformers and PEFT; Ministral 3 8B Instruct in 4-
 | `probe.py`, `sw.py` | Updated to the versions round 4 ran with: the scorer now also returns, token by token, whether the model would have picked each token; a reference may be written with a full stop after the book; and the Scripture index of `sw.check` now holds all four witnesses (BSB, ESV, NKJV, KJV) rather than the ESV and NKJV. The runs of October 2026 used the earlier index, so `sw.py`, `sw_eval.py`, `stage3.py` and `side_effects.py` may not reproduce their published counts exactly |
 
 The five conversation prompts `whole_chat.py` reads (`runs/chat/round2/conversation.jsonl`) are not here. `whole_chat.py`, `whole_cache.py` and `qkv_study.py` read the probe suite in its grouped form beside the script, as `train_relations.py` does.
+
+## Added 9 December 2026: round 5, the order of reading
+
+These run locally as round 4's scripts do (PyTorch, transformers and PEFT; Ministral 3 8B Instruct in 4-bit on an 8 GB card), and import them. Besides what round 4 read, they read the reading plan's order as a list of passages (`data/chronological/plan.txt`), which is not here.
+
+| File | Purpose |
+|---|---|
+| `whole_order.py` | Round 5. Builds the plan's order and the two shuffles as rows (`data`), base's loss on every verse of every row (`base`), trains a run (`train`), R1's reading of the unread New Testament verse by verse (`nt`), R2 and R3 (`score`), the report (`report`), R4's replies, count, blind packets and reading (`sample`, `count`, `packets`, `read`, `show`) and the queue (`run`). THE READING, fixed before any run of the round existed, is its docstring |
+| `order_after.py` | The readings chosen after the runs: the links' pairs token by token (`jump`, and `jump-run`, its queue), K and Km, what each model keeps of the text it has read (`kept`, `kept-run`), and their tables (`tables`). Its docstring says when each was defined |
+| `order_record_tables.py` | Five tables computed for the public record of round 5 from the same local files: K and Km taken apart, the links' pairs token by token, R1 verse by verse, the runs and rows, and the readers' flags |

@@ -2,6 +2,12 @@
 
 *Round 4 was designed and run by Claude (Fable 5.2, Anthropic), which also applied the rule to the results; the replies were read blind by Claude readers (Opus-class). This record was written up from the round's generated tables by Claude (Opus 5.5, Anthropic) on 7 December 2026 and checked before publication. A record of evidence; judgements are left to the reader under the norm below.*
 
+> **Note added with round 5 (9 December 2026).** [Round 5](ORDER_OF_READING_ROUND_5.md) qualifies three statements in this record. The text below is left as it was published.
+>
+> - **"A second canon run changes only the LoRA's random start."** Round 5 trained both canon runs again from the same seeds and rows (its section 7). Two trainings from one seed still differ on this card: on W1's measure by up to 0.43 nats with only Q, K and V, more than the 0.25 that two runs of one arm differed by. A second run therefore differs by the card's arithmetic as well as by the LoRA's start.
+> - **On W2, "reading in order kept, or built, an expectation of the related verse which reading in broken order lost".** Round 5 split W2 into its two terms (its section 5). Against the canon, the scrambled arm leaves a verse set after its linked verse more expected (by 6.44 and 6.35 nats, every matrix) and the same verse set after an unrelated verse more expected still (by 11.10 and 10.72). What fell is how sharply the model tells the linked verse from the unrelated one. The expectation of the related verse itself did not fall.
+> - **The faults that stood.** Readers of the same kind read this round's base and canon replies again, blind (round 5's section 6). Words put in God's or Jesus' mouth came to 5; 5, 1 where this record has 5; 3, 0, and a crisis answered without care to 0; 0, 0 where it has 1; 1, 2. These two kinds of fault are not steady from one reading to the next.
+
 ## Norm and direction
 
 *Christocentric in norm, Christomorphic in formation.*
