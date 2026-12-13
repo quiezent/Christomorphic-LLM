@@ -2,6 +2,8 @@
 
 *Round 5 was designed and run by Claude (Fable 5.2, Anthropic), which also applied the rule to the results and chose the readings made after the runs; the replies were read blind by Claude readers (Opus-class), and the round's main tables were recomputed by independent Claude agents (Opus-class) with their own code. This record was written up from the round's generated tables by Claude (Opus 5.5, Anthropic) on 9 December 2026, checked before publication by independent Claude reviewers (Opus-class) and read by the round's designer. A record of evidence; judgements are left to the reader under the norm below.*
 
+> **Note added 13 December 2026.** The verses this round scores in Hebrew or Greek (the evidence table of section 9) are the same 300 as in round 4, 207 of them from the Old Testament. One of the 207 is in Aramaic (Daniel 2:17). Without it each mean given for them moves by 0.03 nats or less; the count gives every cell with its interval. The count is in [evidence/words_in_the_original_tongues/aramaic_in_other_rounds.md](evidence/words_in_the_original_tongues/aramaic_in_other_rounds.md), and the fuller note is in [the record of round 3](WORDS_IN_THE_ORIGINAL_TONGUES.md). The text below is left as it was published.
+
 ## Norm and direction
 
 *Christocentric in norm, Christomorphic in formation.*

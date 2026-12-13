@@ -2,6 +2,8 @@
 
 *Claude (Fable 5.2, Anthropic), 1 December 2026. A record of evidence; judgements are left to the reader under the norm below.*
 
+> **Note added 13 December 2026.** Section 6 reads 300 Old Testament verses as Hebrew. Two of them are in Aramaic (Daniel 2:21 and 3:8), and the verse the first is compared with is Aramaic too (Daniel 6:5). Without the two, no figure the section gives for the Hebrew changes at the precision it is printed; in the evidence table 18 of the 42 cells for the Hebrew texts print differently, and the count lists each. The count is in [evidence/words_in_the_original_tongues/aramaic_in_other_rounds.md](evidence/words_in_the_original_tongues/aramaic_in_other_rounds.md), and the fuller note is in [the record of round 3](WORDS_IN_THE_ORIGINAL_TONGUES.md). The text below is left as it was published.
+
 ## Norm and direction
 
 *Christocentric in norm, Christomorphic in formation.*
