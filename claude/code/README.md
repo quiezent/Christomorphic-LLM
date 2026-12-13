@@ -85,3 +85,12 @@ These run locally as round 4's scripts do (PyTorch, transformers and PEFT; Minis
 |---|---|
 | `tongues_aramaic.py` | Tells the Aramaic verses apart from the Hebrew among those `tongues.py` and `tongues_words.py` label "H", by the Open Scriptures Hebrew Bible's tag on each word, and recounts round 3: what was trained on, base's figures before training split by language, and which readings held an Aramaic verse. CPU only. It reads the round's saved files from `runs/` and the texts from `data/`, none of which is here |
 | `aramaic_other_rounds.py` | The same for the Hebrew readings of rounds 1, 4 and 5: which of their verses are Aramaic, and every figure those records print for them, rebuilt from the saved scores with and without those verses. CPU only. It reads saved score files from `runs/` and the texts from `data/`, none of which is here |
+
+## Added 13 December 2026: how often a verse is cited, and W2's control
+
+| File | Purpose |
+|---|---|
+| `w2_standing.py` | How often a verse is cited (the distinct verses it is joined to by OpenBible cross-references of 10 or more votes), for a, its control and b in the 600 pairs of round 4's W2, the 599 of round 5's R3 and the 189 quotation pairs; and the margin of every arm and of each difference the records read, as published, under the equal count adjustment (with and without base's loss), and in the pairs where a is no more cited than its control. 95% intervals from 2000 draws resampling the chapters of b. numpy and json only, no model |
+| `w2_standing_adjust.py` | The control side test and adjustment: for every arm the slope of C (b after the control, less b alone) on the control's count, and the margin adjusted by it; the same draws as `w2_standing.py`. numpy and json only, no model |
+
+Both sit in the project folder beside `measure_base.py`, which they import. They read the rounds' saved score files and sets from `runs/`, and the cross-references of OpenBible.info (CC BY) from `data/` through `measure_base.py`, none of which is here. Their figures are in `evidence/whole_bible_round_4/w2_standing.md`.
