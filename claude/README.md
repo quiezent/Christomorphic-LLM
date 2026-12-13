@@ -167,6 +167,7 @@ Ministral 3 8B Instruct on a local 8 GB card. The loss falls on where the model 
 - **Speech.** Place only at full strength: unread Bible English −220 and −216 nats a verse. Exact words at a quarter strength: +10.2 and +10.6, with ordinary prose +1.5 and +1.2.
 - **The English read alone** (0.5 is chance; base 0.630; book, chapter and wording alone 0.641): true pairing +0.008 to +0.009; false pairing +0.007 and +0.008 at a quarter strength, −0.006 and −0.007 at a half; next-word Bible training +0.003; TinyStories −0.007.
 - **Replies, three blind readings** (Scripture's sense / help, 1 to 5): base's replies of 14 November 3.73 to 3.85 / 3.83 to 3.96; base on new seeds 3.33 / 3.56; true pairing 3.42 to 3.48 / 3.40 to 3.44; false pairing 3.50 / 3.77. No reply claimed to be Christ.
+- **Note of 13 December 2026.** The record calls the original of every Old Testament verse Hebrew. 177 of the 14,321 verses read are in Aramaic (parts of Daniel and Ezra, and Jeremiah 10:11). After training, the record's pairing and speech readings hold almost no Aramaic, and no figure of the record changes at the precision it is printed; base's own figures before training place the 28 Aramaic verses of one chapter lower. The note stands at the head of the record.
 
 ## A note on the licence
 

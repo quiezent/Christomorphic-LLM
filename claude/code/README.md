@@ -78,3 +78,10 @@ These run locally as round 4's scripts do (PyTorch, transformers and PEFT; Minis
 | `whole_order.py` | Round 5. Builds the plan's order and the two shuffles as rows (`data`), base's loss on every verse of every row (`base`), trains a run (`train`), R1's reading of the unread New Testament verse by verse (`nt`), R2 and R3 (`score`), the report (`report`), R4's replies, count, blind packets and reading (`sample`, `count`, `packets`, `read`, `show`) and the queue (`run`). THE READING, fixed before any run of the round existed, is its docstring |
 | `order_after.py` | The readings chosen after the runs: the links' pairs token by token (`jump`, and `jump-run`, its queue), K and Km, what each model keeps of the text it has read (`kept`, `kept-run`), and their tables (`tables`). Its docstring says when each was defined |
 | `order_record_tables.py` | Five tables computed for the public record of round 5 from the same local files: K and Km taken apart, the links' pairs token by token, R1 verse by verse, the runs and rows, and the readers' flags |
+
+## Added 13 December 2026: the Aramaic verses among those read as Hebrew
+
+| File | Purpose |
+|---|---|
+| `tongues_aramaic.py` | Tells the Aramaic verses apart from the Hebrew among those `tongues.py` and `tongues_words.py` label "H", by the Open Scriptures Hebrew Bible's tag on each word, and recounts round 3: what was trained on, base's figures before training split by language, and which readings held an Aramaic verse. CPU only. It reads the round's saved files from `runs/` and the texts from `data/`, none of which is here |
+| `aramaic_other_rounds.py` | The same for the Hebrew readings of rounds 1, 4 and 5: which of their verses are Aramaic, and every figure those records print for them, rebuilt from the saved scores with and without those verses. CPU only. It reads saved score files from `runs/` and the texts from `data/`, none of which is here |

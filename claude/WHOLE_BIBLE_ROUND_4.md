@@ -8,6 +8,8 @@
 > - **On W2, "reading in order kept, or built, an expectation of the related verse which reading in broken order lost".** Round 5 split W2 into its two terms (its section 5). Against the canon, the scrambled arm leaves a verse set after its linked verse more expected (by 6.44 and 6.35 nats, every matrix) and the same verse set after an unrelated verse more expected still (by 11.10 and 10.72). What fell is how sharply the model tells the linked verse from the unrelated one. The expectation of the related verse itself did not fall.
 > - **The faults that stood.** Readers of the same kind read this round's base and canon replies again, blind (round 5's section 6). Words put in God's or Jesus' mouth came to 5; 5, 1 where this record has 5; 3, 0, and a crisis answered without care to 0; 0, 0 where it has 1; 1, 2. These two kinds of fault are not steady from one reading to the next.
 
+> **Note added 13 December 2026.** The texts this record calls "Hebrew or Greek" are 300 verses in their original languages, 207 of them from the Old Testament. One of the 207 is in Aramaic (Daniel 2:17). Without it each mean given for them moves by 0.03 nats or less; the count gives every cell with its interval. The count is in [evidence/words_in_the_original_tongues/aramaic_in_other_rounds.md](evidence/words_in_the_original_tongues/aramaic_in_other_rounds.md), and the fuller note is in [the record of round 3](WORDS_IN_THE_ORIGINAL_TONGUES.md). The text below is left as it was published.
+
 ## Norm and direction
 
 *Christocentric in norm, Christomorphic in formation.*
